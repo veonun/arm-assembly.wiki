@@ -22,18 +22,18 @@
 Generated arm assembly instructions from code above libmax.c
 ```sh
 max:
-	mov	r3, r0             //r3 = r0
-	mov	r2, #0             //r2 = 0
+	mov	r3, r0        /*r3 = r0*/
+	mov	r2, #0        /*r2 = 0*/
 .L2:
-	cmp	r2, r1             //compare values in r2 and r1
-	bge	.L6                //if value is greater than or equal branch to loop 6
-	cmp	r3, r0             //otherwise compare values r3 and r0
-	ldrhi	r0, [r3]           //load r3 into r0 that is r0 = memory[r3]
-	add	r2, r2, #1         //perform r2 = 0 + 1 which results in 1 being stored to r2
-	add	r3, r3, #4         //perform r3 = r3+ 4 which results in being stored to r3
-	b	.L2                //branch to loop 2, that is - start the loop again	
+	cmp	r2, r1       /*compare values in r2 and r1*/
+	bge	.L6          /*if value is greater than or equal branch to loop 6*/
+	cmp	r3, r0       /*otherwise compare values r3 and r0*/
+	ldrhi	r0, [r3]     /*load r3 into r0 that is r0 = memory[r3]*/
+	add	r2, r2, #1   /*perform r2 = 0 + 1 which results in 1 being stored to r2*/
+	add	r3, r3, #4   /*perform r3 = r3+ 4 which results in being stored to r3*/
+	b	.L2          /*branch to loop 2, that is - start the loop again*/
 .L6:
-	bx	lr                 //return from function call ,pc = lr, lr is the link register
+	bx	lr           /*return from function call ,pc = lr, lr is the link register*/
 ```
 ### findmax.c
 Use your day of birth, month of birth, current hour, minute, second as arguments as array values 
