@@ -83,7 +83,7 @@ max:
 .L2:
         cmp r2, r1  /*compare values in r2 and r1*/
         bge .L5     /*if value is greater than or equal branch to loop 5*/
-        ldr ip, [r0, r2, lsl #2]  /*load ip i.e. ip=memory [r0, r2, lsl #2] i.e. */
+        ldr ip, [r0, r2, lsl #2]  /*load ip with memory [r0, r2, lsl #2]*/
                                  /*r0+((r2 logical shift left by 2 bits)) to r0 */
          add r2, r2, #1    /*r2=r2+1 */
          cmp r3, ip        /*compare r3 with ip(intra-Procedure-call scratch register)*/
@@ -140,9 +140,10 @@ max:
         .word -99999 //initialized value
 
 ```
-Optional/extra: Recompile with different optimization levels: -Os, -O0, -O1, -O2 and
--O3. What differences did you notice? (1p)
-As the optimization levels increased so did the difference between the arm instructions generated and the C source code.
+Optional/extra: Recompile with different optimization levels: [-Os](https://github.com/veonun/arm-assembly/blob/master/datemax.s), [-O0](https://github.com/veonun/arm-assembly/blob/master/datemax00.s), [-O1](https://github.com/veonun/arm-assembly/blob/master/datemax01.s), [-O2](https://github.com/veonun/arm-assembly/blob/master/datemax02.s) and
+[-O3](https://github.com/veonun/arm-assembly/blob/master/datemax03.s).
+What differences did you notice? (1p)
+As the optimization levels increased so did the difference between the arm instructions generated and the C source code.The optimization level with the most lines of arm assembly instructions was [-O0](https://github.com/veonun/arm-assembly/blob/master/datemax00.s), from 01 the lines of instruction reduced and remained constant till [-03](https://github.com/veonun/arm-assembly/blob/master/datemax03.s). This was due to the instructions being  omitted or reduced especially the ones controlling when the loop ends and also because the initialized array values were also omitted.
 ```sh
 The optimization that greatly corresponded to the source code was the one with -O0 level
 And one could even see the initialized array values as below unlike in other optimization levels
@@ -154,7 +155,7 @@ And one could even see the initialized array values as below unlike in other opt
 		.word	1
 
 
-The optimization level with the most lines of arm assembly instructions was -O0, from 01 the lines of instruction reduced and remained constant till -03. This was due to the instructions being  omitted or reduced especially the ones controlling when the loop ends and also because the initialized array values were also omitted.
+
 ```
 
 Optional/extra: Rewrite the function in assembly with NEON instructions. How much speed
@@ -288,14 +289,30 @@ main:
 	.ident	"GCC: (Ubuntu/Linaro 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609"
 	.section	.note.GNU-stack,"",%progbits
 ```
-Optional/extra: What is the space complexity of the algorithm? What is the time complexity of the algorithm? Explain! (+4p)
+****Optional/extra: What is the space complexity of the algorithm? What is the time complexity of the algorithm? Explain! (+4p)****
 ```sh
-Space complexity of an algorithm is the total amount of space or computer memory required by an algorithm to 
-complete its execution that is to run as a function of the length of the input. The computer memory used to analyze space complexity is data space required to store the all variables and constants of different data types.
+int max(int *m, int count) {
+      int largest = -99999;
+      int i;
+      for (i = 0; i < count; i++) {         //one for loop with increment of i
+          if (m[i] > largest) {
+              largest = m[i];
+          }
+      }
+      return largest;
+ }
+```
+
+Space complexity of an algorithm is the total amount of space or computer memory required by an algorithm 
+to complete its execution that is to run as a function of the length of the input. The computer memory being 
+the data space required to store the all variables and constants of different data types.
+The space complexity of the function above at any one time is **O(1)**
 
 Time complexity of an algorithm is the total amount of time required by an algorithm to complete its execution 
 and its analysis is dependent on looking at the different input data values.
-```
+The time complexity of above function is ****O(n)**** since it has one for loop with values being incremented.
+
+
 
 
 
